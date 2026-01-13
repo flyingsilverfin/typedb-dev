@@ -62,6 +62,8 @@ When modifying this `typedb-dev` repository itself (scripts, tooling, configurat
 
 ## Quick Start
 
+Whenever using this repository, first validate all submodules are checked out and set up correctly. Here are some helpers:
+
 ```bash
 # Check status of all repositories
 tool/repo status
