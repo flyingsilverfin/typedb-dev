@@ -175,6 +175,62 @@ When changes span repos, merge PRs in this order:
 - **URLs**: SSH format (`git@github.com:typedb/<repo>.git`)
 - **Default branch**: `master`
 
+## Instructions for Agents
+
+### Git Authentication
+
+If SSH authentication fails when pushing to forks, use HTTPS with a GitHub token instead:
+
+1. **Check for available tokens** in environment variables:
+   ```bash
+   # Common token variable names to check
+   echo $GITHUB_TOKEN
+   echo $GH_TOKEN
+   echo $GITHUB_PAT
+   ```
+
+2. **Configure HTTPS remote with token** (if SSH fails):
+   ```bash
+   # Replace SSH remote with HTTPS using token
+   git remote set-url <remote-name> https://${GITHUB_TOKEN}@github.com/<owner>/<repo>.git
+
+   # Example for a fork:
+   git remote set-url flyingsilverfin https://${GITHUB_TOKEN}@github.com/flyingsilverfin/typedb-driver.git
+   ```
+
+3. **Verify push works**:
+   ```bash
+   git push <remote-name> <branch-name>
+   ```
+
+### Wrapping Up Work
+
+When completing a task that involves changes to sub-repositories, **always provide PR creation links** for each affected repository. We are generally not interested in PRs to this meta-repository itself—only to the sub-repositories.
+
+**Format for PR links:**
+```
+## Ready for Review
+
+Changes have been pushed to the following repositories:
+
+- **typedb-driver**: https://github.com/typedb/typedb-driver/compare/master...<fork-owner>:<branch-name>
+- **typeql**: https://github.com/typedb/typeql/compare/master...<fork-owner>:<branch-name>
+```
+
+**Example:**
+```
+## Ready for Review
+
+Changes have been pushed to the following repositories:
+
+- **typedb-driver**: https://github.com/typedb/typedb-driver/compare/master...flyingsilverfin:csharp-driver-3.0
+```
+
+**Important:**
+- Include the branch name and fork owner in the compare URL
+- List repositories in dependency order (see "Dependency Order for PRs" section)
+- If changes span multiple repos, note any dependencies between PRs
+
 ### Merge Strategy
 
 Always **squash, then rebase** before merging PRs:
